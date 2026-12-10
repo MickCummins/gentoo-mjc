@@ -1,0 +1,6 @@
+app-office/libreoffice notmpfs.conf single-job.conf
+dev-qt/qtwebengine notmpfs.conf single-job.conf
+dev-lang/rust notmpfs.conf single-job.conf
+llvm-core/llvm notmpfs.conf single-job.conf
+sys-kernel/gentoo-kernel notmpfs.conf
+media-gfx/blender notmpfs.conf single-job.conf

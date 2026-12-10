@@ -1,0 +1,67 @@
+--- a/src/framework/global/api/interactiveapi.cpp
++++ b/src/framework/global/api/interactiveapi.cpp
+@@ -21,6 +21,7 @@
+  */
+ 
+ #include "interactiveapi.h"
++#include <QMetaEnum>
+ 
+ #include <QUrl>
+ 
+--- a/src/framework/ui/api/themeapi.cpp
++++ b/src/framework/ui/api/themeapi.cpp
+@@ -21,6 +21,7 @@
+  */
+ 
+ #include "themeapi.h"
++#include <QFontMetrics>
+ 
+ #include <QAbstractItemView>
+ #include <QApplication>
+--- a/src/framework/ui/view/qmldataformatter.cpp
++++ b/src/framework/ui/view/qmldataformatter.cpp
+@@ -20,6 +20,7 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ #include "qmldataformatter.h"
++#include <QLocale>
+ 
+ #include "global/dataformatter.h"
+ 
+--- a/src/framework/ui/qml/Muse/Ui/initialletternavigation.h
++++ b/src/framework/ui/qml/Muse/Ui/initialletternavigation.h
+@@ -23,6 +23,7 @@
+ #pragma once
+ 
+ #include <QObject>
++#include <QTimer>
+ #include <qqmlintegration.h>
+ 
+ #include "abstractnavigation.h"
+--- a/src/framework/uicomponents/qml/Muse/UiComponents/filteredflyoutmodel.h
++++ b/src/framework/uicomponents/qml/Muse/UiComponents/filteredflyoutmodel.h
+@@ -23,6 +23,7 @@
+ #pragma once
+ 
+ #include <QObject>
++#include <QVariant>
+ #include <qqmlintegration.h>
+ 
+ namespace muse::uicomponents {
+--- a/src/framework/multiwindows/internal/singleprocess/singleprocessprovider.cpp
++++ b/src/framework/multiwindows/internal/singleprocess/singleprocessprovider.cpp
+@@ -1,3 +1,4 @@
++#include <QCoreApplication>
+ /*
+  * SPDX-License-Identifier: GPL-3.0-only
+  * MuseScore-Studio-CLA-applies
+--- a/src/framework/multiwindows/qml/Muse/MultiWindows/multiinstancesdevmodel.h
++++ b/src/framework/multiwindows/qml/Muse/MultiWindows/multiinstancesdevmodel.h
+@@ -23,6 +23,7 @@
+ #pragma once
+ 
+ #include <QObject>
++#include <QVariant>
+ #include <qqmlintegration.h>
+ 
+ #include "modularity/ioc.h"

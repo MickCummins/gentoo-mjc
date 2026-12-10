@@ -1,0 +1,2 @@
+media-video/ffmpeg X vaapi vulkan opencl libplacebo zimg lcms opencolorio vidstab vmaf x264 x265 vpx svt-av1 libaom xvid theora webp jpegxl jpeg2k opus vorbis lame fdk libsoxr rubberband twolame ladspa lv2 chromaprint bluray dvd cdio sdl alsa pulseaudio jack v4l srt libass truetype fontconfig fribidi lzma
+media-video/ffmpeg-compat vaapi vulkan x264 x265 vpx svt-av1 opus vorbis lame theora xvid libsoxr

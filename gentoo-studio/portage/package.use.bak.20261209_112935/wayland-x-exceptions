@@ -1,0 +1,13 @@
+# Required by kwindowsystem, obs-studio, krita, qtractor, suil
+dev-qt/qtbase X
+# Required by x11-libs/gtk+:3
+media-libs/libepoxy X
+# Required by media-libs/libsdl (pulled in by gimp/gegl)
+media-libs/libsdl2 X
+# Required by plasma-workspace's fontconfig USE flag (fontconfig? ( X ))
+kde-plasma/plasma-workspace X
+# Match X flag with dev-qt/qtbase
+dev-qt/qtmultimedia X
+# Match X flag with media-libs/libsdl2
+media-libs/libsdl X
+media-libs/mesa X

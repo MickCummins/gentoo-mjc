@@ -1,0 +1,46 @@
+# === Plasma Shell & System Settings Modules ===
+# -display-manager keeps plasma-login-manager (blocks SDDM)
+# bluetooth -> Bluedevil | cups -> Print Manager | colord -> Color profiles
+# crypt -> Plasma Vault | gtk -> ONLY kde-plasma/kde-gtk-config (Breeze for GTK apps)
+kde-plasma/plasma-meta -display-manager pulseaudio xwayland bluetooth colord crypt cups gtk kwallet networkmanager
+kde-plasma/kwin X lock
+kde-plasma/print-manager gtk
+
+# === Core Frameworks, Qt6 & XWayland ===
+kde-frameworks/kwindowsystem X
+kde-frameworks/prison qml
+kde-frameworks/sonnet qml
+kde-frameworks/kimageformats avif
+kde-frameworks/purpose bluetooth
+kde-frameworks/kfilemetadata taglib
+dev-qt/qtbase cups
+dev-qt/qtmultimedia qml
+dev-qt/qtwebengine qml
+dev-qt/qtwebchannel qml
+x11-libs/libxkbcommon X
+media-libs/libglvnd X
+media-libs/libva X
+media-libs/vulkan-loader X
+dev-libs/libxml2 icu
+app-text/poppler nss
+sys-apps/dbus X
+x11-base/xwayland libei
+sys-libs/zlib minizip
+
+# === Samba & Avahi Dependencies (for Dolphin SMB / mDNS) ===
+net-fs/samba client
+net-libs/ngtcp2 gnutls
+net-dns/avahi mdnsresponder-compat
+
+# === Everyday KDE Apps Feature Flags ===
+kde-apps/dolphin semantic-desktop
+kde-apps/kio-extras activities man mtp samba sftp taglib
+kde-apps/okular crypt epub markdown pdf postscript share tiff
+kde-apps/gwenview activities mpris raw semantic-desktop share
+kde-apps/ark zip
+kde-misc/kdeconnect bluetooth
+dev-qt/qt5compat qml
+kde-frameworks/kconfig qml
+dev-qt/qtbase libproxy
+app-text/xmlto text
+kde-plasma/kwin gamepad

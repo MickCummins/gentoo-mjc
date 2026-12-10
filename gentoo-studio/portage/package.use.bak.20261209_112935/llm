@@ -1,0 +1,3 @@
+*/* AMDGPU_TARGETS: -* gfx1030
+media-libs/mesa -opencl vulkan
+sci-ml/ggml rocm hipblas openmp

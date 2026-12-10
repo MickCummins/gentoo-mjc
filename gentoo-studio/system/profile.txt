@@ -1,0 +1,2 @@
+Current /etc/portage/make.profile symlink:
+  local:hardened-plasma-systemd

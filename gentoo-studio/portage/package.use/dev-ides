@@ -1,0 +1,10 @@
+# Qt Creator: enable visual Qt Widgets & QML designers (webengine stays off by default)
+dev-qt/qt-creator designer qmldesigner
+
+# KDevelop: add GDB UI & Plasma integration; drop webengine unless qtwebengine is already installed
+dev-util/kdevelop gdbui plasma
+
+# VSCodium: native Wayland rendering
+app-editors/vscodium wayland
+kde-apps/kate-addons lspclient
+dev-qt/qttools designer

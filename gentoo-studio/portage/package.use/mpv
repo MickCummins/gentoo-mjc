@@ -1,0 +1,2 @@
+media-video/mpv -X archive bluray dvd lcms rubberband zimg wayland egl vulkan vaapi drm pipewire alsa libmpv lua cli curl iconv jpeg uchardet zlib
+media-video/mpv -xv

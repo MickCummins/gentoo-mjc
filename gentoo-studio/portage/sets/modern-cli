@@ -1,0 +1,37 @@
+# File & Directory Navigation
+app-text/tree
+sys-apps/eza
+sys-apps/fd
+app-shells/fzf
+app-shells/zoxide
+app-misc/nnn
+
+# Viewing, Searching & Diffing
+sys-apps/bat
+sys-apps/ripgrep
+dev-util/git-delta
+dev-util/difftastic
+
+# Data Processing
+app-misc/jq
+app-misc/yq
+
+# Disk & System Monitoring
+# sys-fs/ncdu - removed for now as it is using an old version of zig langauge
+sys-fs/duf
+sys-block/dust
+sys-process/htop
+sys-process/btop
+sys-process/procs
+sys-process/bottom
+app-misc/fastfetch
+
+# Terminal & Benchmarking
+app-misc/tmux
+app-benchmarks/hyperfine
+# app-shells/atuin
+# app-shells/starship
+
+# Extras for htop
+sys-process/lsof
+dev-debug/strace

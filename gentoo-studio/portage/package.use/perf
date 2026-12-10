@@ -1,0 +1,11 @@
+# Toolchain, Python & Core CLI PGO/LTO
+sys-devel/gcc lto pgo
+sys-devel/binutils pgo
+dev-lang/python lto pgo
+app-shells/bash pgo
+app-arch/xz-utils pgo
+
+# AV1 / AVIF / HEIF Encoder Performance
+media-libs/svt-av1 pgo
+media-libs/libavif svt-av1
+media-libs/libheif svt-av1

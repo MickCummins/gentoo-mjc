@@ -1,0 +1,3 @@
+Available repositories:
+  [185] guru * (https://wiki.gentoo.org/wiki/Project:GURU)
+  [249] local @

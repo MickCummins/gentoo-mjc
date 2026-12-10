@@ -1,0 +1,12 @@
+# Dolphin Emulator (GameCube / Wii)
+games-emulation/dolphin egl evdev ffmpeg gui pulseaudio sdl systemd vulkan -telemetry
+net-libs/mbedtls threads
+
+# Sony PSP (PPSSPP)
+games-emulation/ppsspp wayland -discord
+
+# MAME (Arcade)
+games-emulation/mame pipewire -pulseaudio -portaudio
+
+# UZDoom (Doom Slayers Collection)
+games-engines/uzdoom vulkan openmp mpg123 sndfile non-free swr -telemetry -alsa -gles2

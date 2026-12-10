@@ -1,0 +1,15 @@
+net-libs/libwebsockets libuv
+# required by kde-apps/kio-extras-26.08.3::gentoo[samba]
+# required by kde-apps/dolphin-26.08.3::gentoo
+# required by @selected
+# required by @world (argument)
+>=net-fs/samba-4.25.2 client
+# required by net-fs/samba-4.25.2::gentoo
+# required by net-fs/cifs-utils-7.9::gentoo[acl]
+>=net-libs/ngtcp2-1.26.0 gnutls
+# required by kde-frameworks/kdnssd-6.32.0::gentoo[-minimal]
+# required by kde-apps/kio-extras-26.08.3::gentoo[samba]
+# required by kde-apps/dolphin-26.08.3::gentoo
+# required by @selected
+# required by @world (argument)
+>=net-dns/avahi-0.9_rc5 mdnsresponder-compat

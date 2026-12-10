@@ -1,0 +1,1 @@
+Linux gentoo-studio 7.3.8-gentoo-studio #3 SMP PREEMPT_DYNAMIC Wed Dec  9 07:25:08 AEST 2026 x86_64 AMD Ryzen 7 5800X3D 8-Core Processor AuthenticAMD GNU/Linux

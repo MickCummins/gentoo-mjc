@@ -1,0 +1,12 @@
+# === Full KDE/Qt6 Wayland LibreOffice Suite ===
+app-office/libreoffice base bluetooth branding coinmp cups dbus googledrive gstreamer java kde mariadb pdfimport postgres qt6 vulkan -accessibility -custom-cflags -debug -eds -gtk3 -gtk4 -ldap -odk -test -valgrind
+app-office/libreoffice libreoffice_extensions_nlpsolver libreoffice_extensions_scripting-beanshell libreoffice_extensions_scripting-javascript libreoffice_extensions_wiki-publisher
+app-office/libreoffice-l10n offlinehelp
+
+# === Required Dependency Flags ===
+dev-libs/xmlsec nss
+media-libs/harfbuzz icu
+dev-db/postgresql kerberos
+
+# === Microsoft Font Compatibility ===
+media-fonts/corefonts tahoma

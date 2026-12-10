@@ -1,0 +1,43 @@
+# === Shared GTK / Cairo / Wayland / Dependency Bridges ===
+x11-libs/gtk+:3 wayland X introspection
+dev-cpp/gtkmm:3.0 wayland X
+x11-libs/cairo X
+dev-cpp/cairomm X
+gui-libs/gtk gstreamer
+app-text/poppler cairo
+media-libs/babl lcms
+media-libs/gegl cairo introspection lcms openmp pdf raw svg tiff webp
+media-libs/suil gtk X
+x11-libs/wxGTK wayland X opengl
+media-libs/mlt xml sdl frei0r
+media-libs/libsdl2 gles2 X
+media-libs/freetype brotli
+sci-physics/bullet double-precision
+sci-libs/fftw threads
+media-libs/opensubdiv tbb
+dev-python/pyqt6 qml
+media-libs/libheif x265
+
+# === Audio Production & Plugins ===
+media-sound/ardour jack -pulseaudio
+media-sound/audacity alsa ffmpeg flac id3tag ladspa lv2 mpg123 opus sbsms twolame vamp
+media-sound/qtractor ladspa libsamplerate mad rubberband vorbis
+media-sound/qpwgraph alsa
+media-sound/hydrogen jack alsa ladspa osc
+media-sound/musescore pipewire -jack video
+media-plugins/calf gui lv2 jack
+media-libs/lsp-plugins lv2 clap vst3 jack pipewire X
+
+# === Video, Streaming & 3D (5800X3D Tuned) ===
+media-video/obs-studio alsa jack pulseaudio v4l fdk mpegts truetype speex screencast wayland
+media-video/handbrake gui fdk x265 libdovi
+
+# === Graphics & RAW Photography (5800X3D Tuned) ===
+media-gfx/gimp wayland heif jpeg2k jpegxl openexr openmp postscript vector-icons webp
+media-gfx/inkscape wayland openmp postscript jpeg exif spell svg2
+media-gfx/darktable wayland kwallet openmp heif jpeg2k jpegxl webp openexr gphoto2 lto opencl avif
+media-gfx/rawtherapee jpegxl openmp tcmalloc
+media-plugins/frei0r-plugins -facedetect
+media-libs/portaudio alsa jack
+media-gfx/blender hip hiprt cycles-bin-kernels vulkan wayland pipewire -osl -jemalloc
+media-libs/openimageio python

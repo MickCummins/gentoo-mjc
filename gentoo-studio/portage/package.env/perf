@@ -1,0 +1,17 @@
+# -O3 only (GPU drivers, inline ASM codecs, HIP/ROCm kernels, or upstream LTO)
+media-libs/mesa O3.conf
+media-video/ffmpeg O3.conf
+media-gfx/darktable clang-O3.conf
+media-sound/ardour O3.conf
+
+# -O3 + LTO (pure C/C++ image, color, DSP & math hot paths)
+media-libs/babl O3-lto.conf
+media-libs/gegl O3-lto.conf
+media-libs/zimg O3-lto.conf
+media-libs/lcms O3-lto.conf
+media-libs/soxr O3-lto.conf
+sci-libs/fftw O3-lto.conf
+media-gfx/gimp O3-lto.conf
+media-gfx/krita O3-lto.conf
+media-gfx/rawtherapee O3-lto.conf
+media-sound/musescore musescore-no-unity.conf

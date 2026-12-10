@@ -1,0 +1,88 @@
+media-libs/mesa -opencl
+# required by x11-misc/xdg-utils-1.2.1-r11::gentoo
+# required by kde-frameworks/kf-env-6::gentoo
+# required by kde-frameworks/kirigami-6.32.0-r1::gentoo
+# required by kde-frameworks/kcmutils-6.32.0::gentoo
+# required by kde-plasma/keditfiletype-6.8.4::gentoo
+# required by kde-frameworks/kio-6.32.0-r1::gentoo
+# required by kde-frameworks/kparts-6.32.0::gentoo
+>=app-text/xmlto-0.0.28-r11 text
+# required by kde-plasma/polkit-kde-agent-6.8.4::gentoo
+# required by sys-auth/polkit-128::gentoo[kde]
+# required by sys-auth/polkit-qt-0.201.1::gentoo
+>=dev-qt/qt5compat-6.12.1 qml
+# required by kde-plasma/libplasma-6.8.4::gentoo
+# required by kde-plasma/polkit-kde-agent-6.8.4::gentoo
+# required by sys-auth/polkit-128::gentoo[kde]
+# required by sys-auth/polkit-qt-0.201.1::gentoo
+>=kde-frameworks/kconfig-6.32.0 qml
+# required by kde-frameworks/kio-6.32.0-r1::gentoo
+# required by kde-frameworks/kcmutils-6.32.0::gentoo
+# required by kde-plasma/keditfiletype-6.8.4::gentoo
+>=dev-qt/qtbase-6.12.1-r1 libproxy
+# required by kde-apps/kate-26.08.3::gentoo
+# required by kde-apps/kate (argument)
+>=kde-frameworks/kwindowsystem-6.32.0 X
+# required by dev-qt/qtbase-6.12.1-r1::gentoo[gui]
+# required by kde-plasma/kde-cli-tools-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=x11-libs/libxkbcommon-1.13.2 X
+# required by media-libs/mesa-26.3.1::gentoo
+# required by x11-base/xwayland-24.1.15::gentoo
+# required by kde-plasma/kwin-6.8.4::gentoo[X]
+# required by kde-plasma/plasma-desktop-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=media-libs/libglvnd-1.7.0 X
+# required by kde-plasma/kwin-6.8.4::gentoo[X]
+# required by kde-plasma/plasma-desktop-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=x11-base/xwayland-24.1.15 libei
+# required by kde-frameworks/purpose-6.32.0::gentoo
+# required by kde-plasma/plasma-browser-integration-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo[browser-integration]
+# required by kde-plasma/plasma-meta (argument)
+>=kde-frameworks/prison-6.32.0 qml
+# required by kde-plasma/xdg-desktop-portal-kde-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=dev-qt/qtbase-6.12.1-r1 cups
+# required by kde-frameworks/qqc2-desktop-style-6.32.0::gentoo
+# required by dev-libs/kirigami-addons-1.16.2::gentoo
+# required by kde-plasma/kdeplasma-addons-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=kde-frameworks/sonnet-6.32.0 qml
+# required by kde-plasma/kdesu-gui-6.8.4::gentoo
+# required by kde-plasma/plasma-workspace-6.8.4::gentoo
+# required by kde-plasma/plasma-desktop-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=sys-apps/dbus-1.16.4-r1 X
+# required by kde-plasma/kscreen-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=kde-frameworks/kimageformats-6.32.0 avif
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=kde-plasma/kwin-6.8.4 lock
+# required by virtual/minizip-1.3.1::gentoo[-static-libs]
+# required by media-libs/assimp-6.0.2::gentoo
+# required by dev-qt/qtquick3d-6.12.1::gentoo
+# required by kde-plasma/kdeplasma-addons-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=sys-libs/zlib-1.4 minizip
+# required by x11-libs/pango-1.58.2::gentoo
+# required by gnome-base/librsvg-2.62.4::gentoo
+# required by x11-themes/adwaita-icon-theme-50.0-r1::gentoo
+# required by x11-libs/gtk+-3.24.52::gentoo
+# required by www-client/google-chrome-unstable-160.0.8171.0::gentoo
+# required by www-client/google-chrome-unstable (argument)
+>=media-libs/freetype-2.15.0 harfbuzz
+# required by x11-libs/gtk+-3.24.52::gentoo
+# required by www-client/google-chrome-unstable-160.0.8171.0::gentoo
+# required by www-client/google-chrome-unstable (argument)
+>=x11-libs/cairo-1.18.6 X

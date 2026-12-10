@@ -1,0 +1,8 @@
+UUID=b3fa5699-b036-4250-acf8-98b04baaa50a  /            btrfs  subvol=@,noatime,compress=zstd:1,discard=async          0 0
+UUID=b3fa5699-b036-4250-acf8-98b04baaa50a  /home        btrfs  subvol=@home,noatime,compress=zstd:1,discard=async      0 0
+UUID=b3fa5699-b036-4250-acf8-98b04baaa50a  /var/log     btrfs  subvol=@var_log,noatime,compress=zstd:1,discard=async   0 0
+UUID=b3fa5699-b036-4250-acf8-98b04baaa50a  /var/tmp     btrfs  subvol=@var_tmp,noatime,nodatacow,discard=async         0 0
+UUID=b3fa5699-b036-4250-acf8-98b04baaa50a  /.snapshots  btrfs  subvol=@snapshots,noatime,compress=zstd:1,discard=async 0 0
+UUID=2152-CD7F   /efi         vfat   umask=0077                                              0 2
+192.168.1.54:/POOL1/data  /mnt/pve-pool1  nfs  nfsvers=4,noauto,x-systemd.automount,x-systemd.idle-timeout=600,x-systemd.mount-timeout=10,_netdev,nofail,nodev,nosuid  0 0
+192.168.1.54:/POOL2/data  /mnt/pve-pool2  nfs  nfsvers=4,noauto,x-systemd.automount,x-systemd.idle-timeout=600,x-systemd.mount-timeout=10,_netdev,nofail,nodev,nosuid  0 0

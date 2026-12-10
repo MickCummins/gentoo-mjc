@@ -1,0 +1,6 @@
+# Skip legacy console mouse daemon (gpm) and obsolete MNG image parser
+*/* -gpm -mng
+
+# Skip redundant standalone GUIs on NetworkManager/Wayland desktop
+net-wireless/wpa_supplicant -gui
+media-libs/libcamera -gui -sdl

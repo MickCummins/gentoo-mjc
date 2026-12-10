@@ -1,0 +1,1 @@
+llvm-core/clang:22 -extra -static-analyzer
