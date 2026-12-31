@@ -1,0 +1,68 @@
+module local_yoga 1.0;
+
+require {
+    type auditd_t;
+    type cgroup_t;
+    type chromium_t;
+    type chromium_tmpfs_t;
+    type debugfs_t;
+    type device_t;
+    type devicekit_power_t;
+    type devpts_t;
+    type fs_t;
+    type gnome_xdg_config_t;
+    type hugetlbfs_t;
+    type policykit_t;
+    type power_profilesd_t;
+    type pstore_t;
+    type pulseaudio_xdg_config_t;
+    type semanage_t;
+    type syslogd_t;
+    type system_dbusd_t;
+    type systemd_nsresourced_runtime_t;
+    type systemd_nsresourced_t;
+    type systemd_unit_t;
+    type systemd_user_manager_unit_t;
+    type systemd_userdbd_runtime_t;
+    type systemd_userdbd_t;
+    type tmpfs_t;
+    type tracefs_t;
+    type user_tmp_t;
+    type user_tmpfs_t;
+
+    class dbus { send_msg };
+    class dir { read search };
+    class file { execute getattr lock map open read write };
+    class filesystem { getattr };
+    class lnk_file { read };
+    class process { getsched };
+    class service { status };
+    class sock_file { read write };
+}
+
+# systemd-262 varlink & unit metadata drift
+allow { auditd_t policykit_t system_dbusd_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;
+allow systemd_userdbd_t systemd_nsresourced_runtime_t:sock_file read;
+allow policykit_t systemd_user_manager_unit_t:service status;
+allow systemd_nsresourced_t fs_t:filesystem getattr;
+allow syslogd_t systemd_unit_t:dir search;
+allow syslogd_t systemd_unit_t:lnk_file read;
+
+# UPower <-> power-profiles-daemon D-Bus
+allow devicekit_power_t power_profilesd_t:dbus send_msg;
+allow power_profilesd_t devicekit_power_t:dbus send_msg;
+
+# semanage startup statfs, /run/credentials search & sched_getaffinity (no relabel*)
+allow semanage_t { cgroup_t debugfs_t device_t devpts_t fs_t hugetlbfs_t pstore_t tmpfs_t tracefs_t }:filesystem getattr;
+allow semanage_t tmpfs_t:dir search;
+allow semanage_t self:process getsched;
+
+# Chrome on Plasma Wayland: compositor socket, KWin/GL memfds, dconf, PipeWire-Pulse cookie
+allow chromium_t user_tmp_t:sock_file write;
+allow chromium_t user_tmp_t:file { map write };
+allow chromium_t user_tmpfs_t:file { map read write };
+allow chromium_t chromium_tmpfs_t:file execute;
+allow chromium_t gnome_xdg_config_t:dir { read search };
+allow chromium_t gnome_xdg_config_t:file { getattr map open read };
+allow chromium_t pulseaudio_xdg_config_t:dir search;
+allow chromium_t pulseaudio_xdg_config_t:file { lock open read };

@@ -1,0 +1,2 @@
+chromium_read_system_info --> on
+systemd_logind_get_bootloader --> on
