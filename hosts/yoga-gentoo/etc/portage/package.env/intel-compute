@@ -1,0 +1,2 @@
+dev-util/intel-graphics-compiler notmpfs.conf
+dev-libs/intel-compute-runtime notmpfs.conf

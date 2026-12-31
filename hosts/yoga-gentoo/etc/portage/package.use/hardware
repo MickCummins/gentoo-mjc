@@ -1,0 +1,5 @@
+x11-drivers/nvidia-drivers kernel-open dist-kernel modules-sign
+sys-kernel/installkernel grub dracut
+sys-boot/grub secureboot
+sys-apps/fwupd uefi tpm
+x11-drivers/nvidia-drivers kernel-open wayland tools

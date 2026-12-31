@@ -1,0 +1,28 @@
+dev-lang/python -bluetooth
+# required by x11-drivers/nvidia-drivers-620.85.02::gentoo[tools]
+# required by x11-drivers/nvidia-drivers (argument)
+>=x11-libs/gtk+-3.24.52 X
+# required by x11-libs/gtk+-3.24.52::gentoo
+# required by x11-drivers/nvidia-drivers-620.85.02::gentoo[tools]
+# required by x11-drivers/nvidia-drivers (argument)
+>=media-libs/libepoxy-1.5.10-r3 X
+# required by x11-libs/gtk+-3.24.52::gentoo
+# required by x11-drivers/nvidia-drivers-620.85.02::gentoo[tools]
+# required by x11-drivers/nvidia-drivers (argument)
+>=x11-libs/cairo-1.18.6 X
+# required by kde-apps/dolphin-26.12.0::gentoo
+# required by kde-apps/dolphin (argument)
+>=dev-qt/qtbase-6.12.1-r3 X
+# required by kde-apps/dolphin-26.12.0::gentoo
+# required by kde-apps/dolphin (argument)
+>=kde-frameworks/kwindowsystem-6.33.0 X
+# required by dev-qt/qtbase-6.12.1-r3::gentoo[gui]
+# required by kde-apps/dolphin-26.12.0::gentoo
+# required by kde-apps/dolphin (argument)
+>=x11-libs/libxkbcommon-1.13.2 X
+# required by x11-base/xwayland-24.1.15::gentoo
+# required by kde-plasma/kwin-6.8.4-r1::gentoo[X]
+# required by kde-plasma/plasma-desktop-6.8.4::gentoo
+# required by kde-plasma/plasma-meta-6.8.4::gentoo
+# required by kde-plasma/plasma-meta (argument)
+>=media-libs/mesa-26.3.2 X

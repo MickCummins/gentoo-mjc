@@ -1,0 +1,19 @@
+# Core standalone kids suite
+games-kids/gcompris
+
+# Kids & primary-school KDE Edu apps
+kde-apps/blinken
+kde-apps/kanagram
+kde-apps/kbruch
+kde-apps/kgeography
+kde-apps/khangman
+kde-apps/klettres
+kde-apps/ktouch
+kde-apps/kturtle
+kde-apps/kwordquiz
+
+# Kids & casual KDE games (includes KTuberling, which is not in kdeedu-meta)
+kde-apps/ktuberling
+kde-apps/kfourinline
+kde-apps/kdiamond
+kde-apps/kgoldrunner

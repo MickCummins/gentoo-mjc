@@ -1,0 +1,12 @@
+sys-libs/glibc gcc.conf
+sys-devel/gcc gcc.conf
+dev-libs/elfutils gcc.conf
+sys-boot/grub gcc.conf
+sys-kernel/gentoo-kernel llvm-kernel.conf notmpfs.conf
+x11-drivers/nvidia-drivers llvm-kernel.conf
+llvm-core/llvm notmpfs.conf
+llvm-core/clang notmpfs.conf
+dev-lang/rust notmpfs.conf
+dev-qt/qtwebengine notmpfs.conf
+www-client/firefox notmpfs.conf
+net-libs/libtirpc undefined-version.conf

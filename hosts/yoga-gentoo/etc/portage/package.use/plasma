@@ -1,0 +1,6 @@
+kde-plasma/plasma-meta -discover
+kde-plasma/plasma-workspace X
+dev-qt/qtmultimedia X
+sys-apps/dbus X
+kde-plasma/kwin X
+kde-plasma/plasma-meta -display-manager -sddm
