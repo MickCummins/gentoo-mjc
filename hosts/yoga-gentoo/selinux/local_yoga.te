@@ -1,4 +1,4 @@
-module local_yoga 1.3;
+module local_yoga 1.4;
 
 require {
     type alsa_t;
@@ -8,12 +8,14 @@ require {
     type chromium_t;
     type chromium_tmpfs_t;
     type debugfs_t;
+    type default_t;
     type device_t;
     type devicekit_disk_t;
     type devicekit_power_t;
     type devpts_t;
     type file_context_t;
     type fs_t;
+    type getty_t;
     type gkeyringd_exec_t;
     type gnome_xdg_config_t;
     type hugetlbfs_t;
@@ -41,9 +43,11 @@ require {
     type systemd_locale_t;
     type systemd_logind_inhibit_runtime_t;
     type systemd_logind_t;
+    type systemd_modules_load_t;
     type systemd_networkd_t;
     type systemd_nsresourced_runtime_t;
     type systemd_nsresourced_t;
+    type systemd_resolved_t;
     type systemd_sysctl_t;
     type systemd_tmpfiles_t;
     type systemd_unit_t;
@@ -62,16 +66,17 @@ require {
     type xserver_misc_device_t;
 
     class chr_file { create };
-    class dbus { send_msg };
-    class dir { add_name create read remove_name search watch write };
+    class dbus { acquire_svc send_msg };
+    class dir { add_name create getattr read remove_name search watch write };
     class fd { use };
     class fifo_file { getattr ioctl read write };
-    class file { create entrypoint execute getattr lock map open read rename setattr unlink write };
+    class file { create entrypoint execute getattr ioctl lock map open read rename setattr unlink write };
     class filesystem { getattr quotaget quotamod };
-    class lnk_file { getattr read unlink };
+    class lnk_file { create getattr read setattr unlink };
     class process { getsched setpgid sigchld transition };
     class service { status };
     class sock_file { create getattr read write };
+    class system { reload start status stop };
 }
 
 # Label nvidia-modprobe mknod calls outside udevd
@@ -81,8 +86,9 @@ type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-mod
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm";
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm-tools";
 
-# alsactl mic-mute LED (/sys/devices/virtual/sound/ctl-led/mic/card1/detach), setpgid & modprobe transition
+# alsactl mic-mute LED, HOME=/root traversal, setpgid & modprobe transition
 allow alsa_t sysfs_t:file write;
+allow alsa_t default_t:dir search;
 allow alsa_t self:process setpgid;
 allow alsa_t kmod_exec_t:file { execute getattr map open read };
 allow alsa_t kmod_t:process transition;
@@ -91,26 +97,38 @@ allow kmod_t alsa_t:fd use;
 allow kmod_t alsa_t:fifo_file { getattr ioctl read write };
 allow kmod_t alsa_t:process sigchld;
 
-# systemd-262 varlink, tmpfiles, user runtime, coredumpd, sysctl & hostnamed drift
-allow { auditd_t policykit_t system_dbusd_t systemd_tmpfiles_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;
+# plasmalogin greeter (initrc_t) talking to greeter user systemd & session dbus-daemon (unconfined_t)
+allow initrc_t unconfined_t:dbus { acquire_svc send_msg };
+allow initrc_t unconfined_t:system { reload start status stop };
+allow unconfined_t gkeyringd_exec_t:file entrypoint;
+
+# systemd-262 varlink, tmpfiles, user runtime, coredumpd, sysctl, modules-load, cgroup2 & hostnamed drift
+allow { auditd_t mount_t policykit_t system_dbusd_t systemd_tmpfiles_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;
 allow systemd_userdbd_t systemd_nsresourced_runtime_t:sock_file read;
 allow policykit_t systemd_user_manager_unit_t:service status;
 allow systemd_nsresourced_t fs_t:filesystem getattr;
+allow { ntpd_t syslogd_t systemd_nsresourced_t systemd_resolved_t } cgroup_t:file getattr;
+allow systemd_modules_load_t cgroup_t:file { getattr ioctl open read };
+allow { getty_t syslogd_t } tmpfs_t:dir search;
 allow syslogd_t systemd_unit_t:dir search;
 allow syslogd_t systemd_unit_t:lnk_file read;
 allow systemd_tmpfiles_t syslogd_runtime_t:sock_file getattr;
-allow systemd_tmpfiles_t { security_t tmpfs_t }:lnk_file { getattr read };
+allow systemd_tmpfiles_t security_t:file setattr;
+allow systemd_tmpfiles_t security_t:lnk_file { getattr read setattr };
+allow systemd_tmpfiles_t tmpfs_t:dir { add_name remove_name search write };
+allow systemd_tmpfiles_t tmpfs_t:lnk_file { create getattr read setattr unlink };
 allow systemd_tmpfiles_t bin_t:dir search;
 allow systemd_tmpfiles_t bin_t:lnk_file { getattr read };
 allow systemd_user_runtime_dir_t tmpfs_t:filesystem { quotaget quotamod };
 allow systemd_user_runtime_dir_t user_tmp_t:lnk_file unlink;
 allow systemd_coredump_t file_context_t:dir search;
 allow systemd_coredump_t file_context_t:file { getattr map open read };
-allow systemd_coredump_t security_t:file map;
+allow systemd_coredump_t security_t:dir { getattr search };
+allow systemd_coredump_t security_t:file { getattr map open read };
 allow systemd_coredump_t init_runtime_t:dir { add_name write };
 allow systemd_coredump_t init_runtime_t:sock_file create;
 allow systemd_sysctl_t var_run_t:dir { add_name create remove_name write };
-allow systemd_sysctl_t var_run_t:file { create getattr open read rename setattr write };
+allow systemd_sysctl_t var_run_t:file { create getattr open read rename setattr unlink write };
 allow systemd_hostnamed_t cgroup_t:file { getattr open read write };
 
 # Desktop daemon IPC, power profiles, net sysctls, cryptsetup locks & udev runtime reads
@@ -133,15 +151,12 @@ allow mount_t udev_runtime_t:file { getattr open read };
 allow devicekit_disk_t lvm_runtime_t:dir { add_name remove_name write };
 allow devicekit_disk_t lvm_runtime_t:file { create lock open read unlink write };
 
-# plasmalogin-helper launching gnome-keyring-daemon in unconfined_t
-allow unconfined_t gkeyringd_exec_t:file entrypoint;
-
 # semanage startup statfs, /run/credentials search & sched_getaffinity (no relabel*)
 allow semanage_t { cgroup_t debugfs_t device_t devpts_t fs_t hugetlbfs_t pstore_t tmpfs_t tracefs_t }:filesystem getattr;
 allow semanage_t tmpfs_t:dir search;
 allow semanage_t self:process getsched;
 
-# Chrome on Plasma Wayland: compositor socket, KWin/GL memfds, dconf, PipeWire-Pulse cookie
+# Chrome on Plasma Wayland: compositor socket, KWin/GL memfds, dconf, PipeWire-Pulse, browser integration & sleep inhibit
 allow chromium_t user_tmp_t:sock_file write;
 allow chromium_t user_tmp_t:file { map write };
 allow chromium_t user_tmpfs_t:file { map read write };
@@ -150,3 +165,9 @@ allow chromium_t gnome_xdg_config_t:dir { read search };
 allow chromium_t gnome_xdg_config_t:file { getattr map open read };
 allow chromium_t pulseaudio_xdg_config_t:dir search;
 allow chromium_t pulseaudio_xdg_config_t:file { lock open read };
+allow chromium_t unconfined_t:dbus acquire_svc;
+allow chromium_t unconfined_t:system { start status };
+allow chromium_t systemd_logind_t:dbus send_msg;
+allow systemd_logind_t chromium_t:dbus send_msg;
+allow chromium_t systemd_logind_t:fd use;
+allow chromium_t systemd_logind_inhibit_runtime_t:fifo_file write;
