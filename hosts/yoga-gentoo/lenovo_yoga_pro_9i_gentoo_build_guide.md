@@ -108,7 +108,7 @@ Run `fdisk "$DISK"` and enter the following sequence:
 * `n` → `3` → default start → default end → `t` → `3` → `23` (`Linux root (x86-64)`)
 * `w` — write and exit
 
-**Verify:** `fdisk -l "$DISK"` displays 3 partitions: 1 GiB EFI System, 16 GiB Linux swap, and remaining space Linux root (x86-64).
+**Verify:** `fdisk -l "$DISK"` displays 3 partitions: 1 GiB EFI System, 64 GiB Linux swap, and remaining space Linux root (x86-64).
 
 ### 2.3 Format Partitions & Activate Swap
 
