@@ -9,7 +9,7 @@ A reproducible, end-to-end installation and optimisation guide for Gentoo Linux 
 | **Hardware** | Intel Core Ultra 9 285H (Arrow Lake, 16c) / 32 GiB RAM | Target `-march=native`, `intel_pstate=active`, `thermald` |
 | **Graphics & NPU** | Intel Arc 140T (`xe`) + NVIDIA RTX 5060 (`kernel-open` RTD3) + `intel_vpu` | Low idle power on Wayland; PRIME offload on demand; local source NPU UMD + local binary compiler ebuild |
 | **Networking & Audio** | Intel Wi-Fi 7 BE201 (`iwlmld`, self-managed) + Core Ultra 200H/200V HD Audio (`sof-hda-dsp` + PipeWire) | `wpa_supplicant` with `USE="tkip"` for WPA1/WPA2 APs; PipeWire `sound-server` + `pipewire-alsa` |
-| **Storage & FS** | Secondary NVMe (`/dev/nvme1n1`): 1 GiB `/efi`, 16 GiB swap, Btrfs | Subvolumes (`@`, `@home`, `@var_log`, `@var_tmp`, `@snapshots`) with `zstd:1` |
+| **Storage & FS** | Secondary NVMe (`/dev/nvme1n1`): 1 GiB `/efi`, 64 GiB swap, Btrfs | Subvolumes (`@`, `@home`, `@var_log`, `@var_tmp`, `@snapshots`) with `zstd:1` |
 | **Stage3 Seed** | `stage3-amd64-desktop-systemd` | Retains `libstdc++` ABI for NVIDIA userspace & OpenVINO; ships `llvm` & `rust-bin` |
 | **Profile** | `local:hardened-selinux-plasma-systemd` | Combines `desktop/plasma/systemd` + `hardened/selinux/systemd` |
 | **Toolchain** | Global Clang + `lld` + ThinLTO | Full LLVM speed with clean `gcc.conf` & `no-lto.conf` escape hatches |
@@ -104,7 +104,7 @@ Run `fdisk "$DISK"` and enter the following sequence:
 
 * `g` — create a new GPT disklabel
 * `n` → `1` → default start (`2048`) → `+1G` → `t` → `1` (`EFI System`)
-* `n` → `2` → default start → `+16G` → `t` → `2` → `19` (`Linux swap` — 16 GiB for 32 GiB RAM without hibernation; use `+36G` if hibernation is desired)
+* `n` → `2` → default start → `+64G` → `t` → `2` → `19` (`Linux swap` — 64 GiB for 32 GiB RAM with hibernation headroom)
 * `n` → `3` → default start → default end → `t` → `3` → `23` (`Linux root (x86-64)`)
 * `w` — write and exit
 
