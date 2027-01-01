@@ -1,56 +1,106 @@
-module local_yoga 1.0;
+module local_yoga 1.1;
 
 require {
     type auditd_t;
+    type bin_t;
     type cgroup_t;
     type chromium_t;
     type chromium_tmpfs_t;
     type debugfs_t;
     type device_t;
+    type devicekit_disk_t;
     type devicekit_power_t;
     type devpts_t;
     type fs_t;
+    type gkeyringd_exec_t;
     type gnome_xdg_config_t;
     type hugetlbfs_t;
+    type initrc_t;
+    type lvm_runtime_t;
+    type mount_t;
+    type ntpd_t;
     type policykit_t;
     type power_profilesd_t;
     type pstore_t;
     type pulseaudio_xdg_config_t;
+    type rtkit_daemon_t;
+    type security_t;
     type semanage_t;
+    type sysctl_net_t;
+    type syslogd_runtime_t;
     type syslogd_t;
     type system_dbusd_t;
+    type systemd_locale_t;
+    type systemd_logind_inhibit_runtime_t;
+    type systemd_logind_t;
+    type systemd_networkd_t;
     type systemd_nsresourced_runtime_t;
     type systemd_nsresourced_t;
+    type systemd_tmpfiles_t;
     type systemd_unit_t;
     type systemd_user_manager_unit_t;
+    type systemd_user_runtime_dir_t;
     type systemd_userdbd_runtime_t;
     type systemd_userdbd_t;
     type tmpfs_t;
     type tracefs_t;
+    type udev_runtime_t;
+    type unconfined_t;
     type user_tmp_t;
     type user_tmpfs_t;
+    type xserver_misc_device_t;
 
+    class chr_file { create };
     class dbus { send_msg };
-    class dir { read search };
-    class file { execute getattr lock map open read write };
-    class filesystem { getattr };
-    class lnk_file { read };
+    class dir { add_name read remove_name search write };
+    class fd { use };
+    class fifo_file { write };
+    class file { create entrypoint execute getattr lock map open read unlink write };
+    class filesystem { getattr quotaget quotamod };
+    class lnk_file { getattr read unlink };
     class process { getsched };
     class service { status };
-    class sock_file { read write };
+    class sock_file { getattr read write };
 }
 
-# systemd-262 varlink & unit metadata drift
-allow { auditd_t policykit_t system_dbusd_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;
+# Label nvidia-modprobe mknod calls outside udevd
+type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia0";
+type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidiactl";
+type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-modeset";
+type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm";
+type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm-tools";
+
+# systemd-262 varlink, tmpfiles, user runtime & unit metadata drift
+allow { auditd_t policykit_t system_dbusd_t systemd_tmpfiles_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;
 allow systemd_userdbd_t systemd_nsresourced_runtime_t:sock_file read;
 allow policykit_t systemd_user_manager_unit_t:service status;
 allow systemd_nsresourced_t fs_t:filesystem getattr;
 allow syslogd_t systemd_unit_t:dir search;
 allow syslogd_t systemd_unit_t:lnk_file read;
+allow systemd_tmpfiles_t syslogd_runtime_t:sock_file getattr;
+allow systemd_tmpfiles_t { security_t tmpfs_t }:lnk_file { getattr read };
+allow systemd_tmpfiles_t bin_t:dir search;
+allow systemd_tmpfiles_t bin_t:lnk_file { getattr read };
+allow systemd_user_runtime_dir_t tmpfs_t:filesystem { quotaget quotamod };
+allow systemd_user_runtime_dir_t user_tmp_t:lnk_file unlink;
 
-# UPower <-> power-profiles-daemon D-Bus
+# Desktop daemon IPC, net sysctls, cryptsetup locks & udev runtime reads
 allow devicekit_power_t power_profilesd_t:dbus send_msg;
 allow power_profilesd_t devicekit_power_t:dbus send_msg;
+allow systemd_locale_t initrc_t:dbus send_msg;
+allow systemd_logind_t systemd_networkd_t:dbus send_msg;
+allow rtkit_daemon_t systemd_logind_t:dbus send_msg;
+allow systemd_logind_t rtkit_daemon_t:dbus send_msg;
+allow rtkit_daemon_t systemd_logind_t:fd use;
+allow rtkit_daemon_t systemd_logind_inhibit_runtime_t:fifo_file write;
+allow ntpd_t sysctl_net_t:dir search;
+allow ntpd_t sysctl_net_t:file { getattr open read };
+allow mount_t udev_runtime_t:file { getattr open read };
+allow devicekit_disk_t lvm_runtime_t:dir { add_name remove_name write };
+allow devicekit_disk_t lvm_runtime_t:file { create lock open read unlink write };
+
+# plasmalogin-helper launching gnome-keyring-daemon in unconfined_t
+allow unconfined_t gkeyringd_exec_t:file entrypoint;
 
 # semanage startup statfs, /run/credentials search & sched_getaffinity (no relabel*)
 allow semanage_t { cgroup_t debugfs_t device_t devpts_t fs_t hugetlbfs_t pstore_t tmpfs_t tracefs_t }:filesystem getattr;
