@@ -1,4 +1,4 @@
-module local_yoga 1.5;
+module local_yoga 1.6;
 
 require {
     type alsa_t;
@@ -69,7 +69,7 @@ require {
 
     class chr_file { create };
     class dbus { acquire_svc send_msg };
-    class dir { add_name create getattr read remove_name search watch write };
+    class dir { add_name open create getattr read remove_name search watch write };
     class fd { use };
     class fifo_file { getattr ioctl read write };
     class file { create entrypoint execute getattr ioctl lock map open read rename setattr unlink write };
@@ -175,6 +175,8 @@ allow chromium_t systemd_logind_t:fd use;
 allow chromium_t systemd_logind_inhibit_runtime_t:fifo_file write;
 
 # grub-mkconfig (bootloader_t): sort cgroup cpu.max, 41_snapshots-btrfs /run/mount, 35_fwupd /var/lib
-allow bootloader_t cgroup_t:file read;
+allow bootloader_t cgroup_t:file { getattr open read };
 allow bootloader_t mount_runtime_t:dir { read write };
 allow bootloader_t var_lib_t:dir search;
+allow bootloader_t default_t:dir { getattr open read search };
+allow bootloader_t default_t:file { getattr open read };
