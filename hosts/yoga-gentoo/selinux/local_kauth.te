@@ -1,11 +1,25 @@
-policy_module(local_kauth, 1.0)
+policy_module(local_kauth, 1.1)
 
 require {
     type debugfs_t;
     type default_t;
+    type devlog_t;
     type fixed_disk_device_t;
+    type policykit_t;
     type sysfs_t;
+    type syslogd_runtime_t;
     type system_dbusd_t;
+    type unconfined_t;
+
+    class blk_file { getattr };
+    class dbus { send_msg };
+    class dir { read search };
+    class fifo_file { getattr read };
+    class file { getattr open read write };
+    class lnk_file { read };
+    class sock_file { write };
+    class unix_dgram_socket { connect create write };
+    class unix_stream_socket { read write };
 }
 
 type kauth_helper_t;
@@ -18,8 +32,22 @@ files_read_usr_files(kauth_helper_t)
 miscfiles_read_localization(kauth_helper_t)
 kernel_read_system_state(kauth_helper_t)
 
-# Helpers: backlight/wakeup sysfs writes, discretegpu debugfs, HOME=/root search, NVMe stat
-allow kauth_helper_t sysfs_t:dir search;
+# Allow dbus-daemon-launch-helper to traverse /usr/libexec/kf6/kauth
+allow system_dbusd_t kauth_helper_exec_t:dir search;
+
+# D-Bus replies, Polkit auth, syslog & internal pipes
+allow kauth_helper_t system_dbusd_t:unix_stream_socket { read write };
+allow kauth_helper_t policykit_t:dbus send_msg;
+allow policykit_t kauth_helper_t:dbus send_msg;
+allow kauth_helper_t unconfined_t:dbus send_msg;
+allow kauth_helper_t self:fifo_file { getattr read };
+allow kauth_helper_t self:unix_dgram_socket { connect create write };
+allow kauth_helper_t syslogd_runtime_t:dir search;
+allow kauth_helper_t devlog_t:sock_file write;
+
+# Helpers: backlight/wakeup sysfs, discretegpu debugfs, HOME=/root search, NVMe stat
+allow kauth_helper_t sysfs_t:dir { read search };
+allow kauth_helper_t sysfs_t:lnk_file read;
 allow kauth_helper_t sysfs_t:file { getattr open read write };
 allow kauth_helper_t debugfs_t:dir search;
 allow kauth_helper_t default_t:dir search;

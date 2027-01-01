@@ -1,4 +1,4 @@
-module local_yoga 1.2;
+module local_yoga 1.3;
 
 require {
     type alsa_t;
@@ -12,10 +12,12 @@ require {
     type devicekit_disk_t;
     type devicekit_power_t;
     type devpts_t;
+    type file_context_t;
     type fs_t;
     type gkeyringd_exec_t;
     type gnome_xdg_config_t;
     type hugetlbfs_t;
+    type init_runtime_t;
     type initrc_t;
     type kmod_exec_t;
     type kmod_t;
@@ -34,12 +36,15 @@ require {
     type syslogd_runtime_t;
     type syslogd_t;
     type system_dbusd_t;
+    type systemd_coredump_t;
+    type systemd_hostnamed_t;
     type systemd_locale_t;
     type systemd_logind_inhibit_runtime_t;
     type systemd_logind_t;
     type systemd_networkd_t;
     type systemd_nsresourced_runtime_t;
     type systemd_nsresourced_t;
+    type systemd_sysctl_t;
     type systemd_tmpfiles_t;
     type systemd_unit_t;
     type systemd_user_manager_unit_t;
@@ -52,19 +57,21 @@ require {
     type unconfined_t;
     type user_tmp_t;
     type user_tmpfs_t;
+    type var_lib_t;
+    type var_run_t;
     type xserver_misc_device_t;
 
     class chr_file { create };
     class dbus { send_msg };
-    class dir { add_name read remove_name search write };
+    class dir { add_name create read remove_name search watch write };
     class fd { use };
     class fifo_file { getattr ioctl read write };
-    class file { create entrypoint execute getattr lock map open read unlink write };
+    class file { create entrypoint execute getattr lock map open read rename setattr unlink write };
     class filesystem { getattr quotaget quotamod };
     class lnk_file { getattr read unlink };
-    class process { getsched sigchld transition };
+    class process { getsched setpgid sigchld transition };
     class service { status };
-    class sock_file { getattr read write };
+    class sock_file { create getattr read write };
 }
 
 # Label nvidia-modprobe mknod calls outside udevd
@@ -74,8 +81,9 @@ type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-mod
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm";
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm-tools";
 
-# alsactl mic-mute LED (/sys/devices/virtual/sound/ctl-led/mic/card1/detach) & modprobe transition
+# alsactl mic-mute LED (/sys/devices/virtual/sound/ctl-led/mic/card1/detach), setpgid & modprobe transition
 allow alsa_t sysfs_t:file write;
+allow alsa_t self:process setpgid;
 allow alsa_t kmod_exec_t:file { execute getattr map open read };
 allow alsa_t kmod_t:process transition;
 type_transition alsa_t kmod_exec_t:process kmod_t;
@@ -83,7 +91,7 @@ allow kmod_t alsa_t:fd use;
 allow kmod_t alsa_t:fifo_file { getattr ioctl read write };
 allow kmod_t alsa_t:process sigchld;
 
-# systemd-262 varlink, tmpfiles, user runtime & unit metadata drift
+# systemd-262 varlink, tmpfiles, user runtime, coredumpd, sysctl & hostnamed drift
 allow { auditd_t policykit_t system_dbusd_t systemd_tmpfiles_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;
 allow systemd_userdbd_t systemd_nsresourced_runtime_t:sock_file read;
 allow policykit_t systemd_user_manager_unit_t:service status;
@@ -96,10 +104,23 @@ allow systemd_tmpfiles_t bin_t:dir search;
 allow systemd_tmpfiles_t bin_t:lnk_file { getattr read };
 allow systemd_user_runtime_dir_t tmpfs_t:filesystem { quotaget quotamod };
 allow systemd_user_runtime_dir_t user_tmp_t:lnk_file unlink;
+allow systemd_coredump_t file_context_t:dir search;
+allow systemd_coredump_t file_context_t:file { getattr map open read };
+allow systemd_coredump_t security_t:file map;
+allow systemd_coredump_t init_runtime_t:dir { add_name write };
+allow systemd_coredump_t init_runtime_t:sock_file create;
+allow systemd_sysctl_t var_run_t:dir { add_name create remove_name write };
+allow systemd_sysctl_t var_run_t:file { create getattr open read rename setattr write };
+allow systemd_hostnamed_t cgroup_t:file { getattr open read write };
 
-# Desktop daemon IPC, net sysctls, cryptsetup locks & udev runtime reads
+# Desktop daemon IPC, power profiles, net sysctls, cryptsetup locks & udev runtime reads
 allow devicekit_power_t power_profilesd_t:dbus send_msg;
 allow power_profilesd_t devicekit_power_t:dbus send_msg;
+allow { devicekit_power_t power_profilesd_t } initrc_t:dbus send_msg;
+allow { devicekit_power_t power_profilesd_t } udev_runtime_t:lnk_file read;
+allow power_profilesd_t udev_runtime_t:file { getattr open read };
+allow power_profilesd_t sysfs_t:dir watch;
+allow power_profilesd_t var_lib_t:file { getattr open read };
 allow systemd_locale_t initrc_t:dbus send_msg;
 allow systemd_logind_t systemd_networkd_t:dbus send_msg;
 allow rtkit_daemon_t systemd_logind_t:dbus send_msg;
