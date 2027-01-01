@@ -21,23 +21,26 @@ IUSE="kparts"
 DEPEND="
 	>=dev-libs/libghostty-vt-1.1.0
 	>=dev-libs/kirigami-app-components-1.1.0
-	>=dev-qt/qtbase-\${QTMIN}:6[gui,qml,widgets]
-	>=dev-qt/qtdeclarative-\${QTMIN}:6
-	>=kde-frameworks/kconfig-${KFMIN}:6 >=kde-frameworks/kcoreaddons-${KFMIN}:6
-	>=kde-frameworks/ki18n-${KFMIN}:6 >=kde-frameworks/kirigami-${KFMIN}:6
-	>=kde-frameworks/kpty-${KFMIN}:6 >=kde-frameworks/kxmlgui-${KFMIN}:6
-	>=kde-plasma/kirigami-addons-1.11.0:6
-	kparts? ( >=kde-frameworks/kparts-\${KFMIN}:6 )
+	>=dev-qt/qtbase-${QTMIN}:6[gui,qml,widgets]
+	>=dev-qt/qtdeclarative-${QTMIN}:6
+	>=kde-frameworks/kconfig-${KFMIN}:6
+	>=kde-frameworks/kcoreaddons-${KFMIN}:6
+	>=kde-frameworks/ki18n-${KFMIN}:6
+	>=kde-frameworks/kirigami-${KFMIN}:6
+	>=kde-frameworks/kpty-${KFMIN}:6
+	>=kde-frameworks/kxmlgui-${KFMIN}:6
+	>=dev-libs/kirigami-addons-1.11.0:6
+	kparts? ( >=kde-frameworks/kparts-${KFMIN}:6 )
 "
-RDEPEND="\${DEPEND}"
+RDEPEND="${DEPEND}"
 BDEPEND="
 	>=dev-build/cmake-3.28
-	>=kde-frameworks/extra-cmake-modules-\${KFMIN}:6
+	>=kde-frameworks/extra-cmake-modules-${KFMIN}:6
 "
 
 src_configure() {
 	local mycmakeargs=(
-		-DBUILD_KPART=\$(usex kparts ON OFF)
+		-DBUILD_KPART=$(usex kparts ON OFF)
 	)
 	ecm_src_configure
 }

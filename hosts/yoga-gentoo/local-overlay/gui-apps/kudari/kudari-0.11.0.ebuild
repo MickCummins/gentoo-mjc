@@ -11,8 +11,7 @@ HOMEPAGE="https://github.com/MarcJose/kudari"
 SRC_URI="https://github.com/MarcJose/kudari/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/${P}"
 
-# Populate CRATES / CARGO_CRATE_URIS from Cargo.lock or vendor tarball for offline/sandboxed builds
-LICENSE="GPL-3.0-or-later"
+LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
 
