@@ -1,0 +1,4 @@
+dev-qt/qttools designer
+kde-apps/kdesdk-meta git -mercurial -perl -php -python -subversion webengine
+dev-util/kdevelop webengine
+www-client/falkon handbook

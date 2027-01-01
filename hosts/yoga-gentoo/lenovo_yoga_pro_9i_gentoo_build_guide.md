@@ -1072,3 +1072,10 @@ Create a local CMake ebuild under `/var/db/repos/local/kde-apps/kwi/` linking ag
 ### 10.3 Build Kudari (v1.2.0) from Source (Pending)
 
 Build the Rust + QML/Kirigami Wayland drop-down terminal (requires `rustc` 1.100+, CMake, `lld`, Qt 6, KF 6.16+, and `kde-plasma/layer-shell-qt` 6.6+). Run `restorecon` if installed outside Portage, audit `ausearch -m avc` for any layer-shell or D-Bus denials, and keep `kde-apps/konsole` installed as fallback.
+## Phase 11: KDE SDK, Accounts & PIM Stacks
+
+- **Pre-snapshot:** `snapper -c root create --description "pre-kde-sdk-pim-stack"`
+- **Portage sets:** `/etc/portage/sets/kde-sdk-desktop` (53/53 merged, 26.12.0 / 6.8.4) and `/etc/portage/sets/kde-pim` (49/49 merged, 26.08.3 PIM stack, SQLite default via `akonadi-config-1`)
+- **USE overrides:** `/etc/portage/package.use/99-kde-full-stack` (`dev-qt/qttools designer`, `kde-apps/kdesdk-meta` with `git webengine`, `dev-util/kdevelop webengine`, `www-client/falkon handbook`)
+- **SELinux modules pulled:** `sec-policy/selinux-kdeconnect`, `sec-policy/selinux-sasl`, `sec-policy/selinux-ldap`
+- **Follow-ups:** Verify `QSQLITE` in `~/.config/akonadi/akonadiserverrc` on first PIM launch; review `chromium_t` `unix_stream_socket` AVCs in `hosts/yoga-gentoo/selinux/local_yoga.te`.
