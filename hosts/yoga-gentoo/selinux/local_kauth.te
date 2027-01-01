@@ -1,0 +1,29 @@
+policy_module(local_kauth, 1.0)
+
+require {
+    type debugfs_t;
+    type default_t;
+    type fixed_disk_device_t;
+    type sysfs_t;
+    type system_dbusd_t;
+}
+
+type kauth_helper_t;
+type kauth_helper_exec_t;
+application_domain(kauth_helper_t, kauth_helper_exec_t)
+dbus_system_domain(kauth_helper_t, kauth_helper_exec_t)
+
+files_read_etc_files(kauth_helper_t)
+files_read_usr_files(kauth_helper_t)
+miscfiles_read_localization(kauth_helper_t)
+kernel_read_system_state(kauth_helper_t)
+
+# Helpers: backlight/wakeup sysfs writes, discretegpu debugfs, HOME=/root search, NVMe stat
+allow kauth_helper_t sysfs_t:dir search;
+allow kauth_helper_t sysfs_t:file { getattr open read write };
+allow kauth_helper_t debugfs_t:dir search;
+allow kauth_helper_t default_t:dir search;
+allow kauth_helper_t fixed_disk_device_t:blk_file getattr;
+
+# kded-smart-helper -> /usr/bin/smartctl (fsadm_t)
+fstools_domtrans(kauth_helper_t)

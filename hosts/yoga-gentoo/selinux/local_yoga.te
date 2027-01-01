@@ -1,6 +1,7 @@
-module local_yoga 1.1;
+module local_yoga 1.2;
 
 require {
+    type alsa_t;
     type auditd_t;
     type bin_t;
     type cgroup_t;
@@ -16,6 +17,8 @@ require {
     type gnome_xdg_config_t;
     type hugetlbfs_t;
     type initrc_t;
+    type kmod_exec_t;
+    type kmod_t;
     type lvm_runtime_t;
     type mount_t;
     type ntpd_t;
@@ -27,6 +30,7 @@ require {
     type security_t;
     type semanage_t;
     type sysctl_net_t;
+    type sysfs_t;
     type syslogd_runtime_t;
     type syslogd_t;
     type system_dbusd_t;
@@ -54,11 +58,11 @@ require {
     class dbus { send_msg };
     class dir { add_name read remove_name search write };
     class fd { use };
-    class fifo_file { write };
+    class fifo_file { getattr ioctl read write };
     class file { create entrypoint execute getattr lock map open read unlink write };
     class filesystem { getattr quotaget quotamod };
     class lnk_file { getattr read unlink };
-    class process { getsched };
+    class process { getsched sigchld transition };
     class service { status };
     class sock_file { getattr read write };
 }
@@ -69,6 +73,15 @@ type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidiactl"
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-modeset";
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm";
 type_transition unconfined_t device_t:chr_file xserver_misc_device_t "nvidia-uvm-tools";
+
+# alsactl mic-mute LED (/sys/devices/virtual/sound/ctl-led/mic/card1/detach) & modprobe transition
+allow alsa_t sysfs_t:file write;
+allow alsa_t kmod_exec_t:file { execute getattr map open read };
+allow alsa_t kmod_t:process transition;
+type_transition alsa_t kmod_exec_t:process kmod_t;
+allow kmod_t alsa_t:fd use;
+allow kmod_t alsa_t:fifo_file { getattr ioctl read write };
+allow kmod_t alsa_t:process sigchld;
 
 # systemd-262 varlink, tmpfiles, user runtime & unit metadata drift
 allow { auditd_t policykit_t system_dbusd_t systemd_tmpfiles_t } { systemd_nsresourced_runtime_t systemd_userdbd_runtime_t }:sock_file read;

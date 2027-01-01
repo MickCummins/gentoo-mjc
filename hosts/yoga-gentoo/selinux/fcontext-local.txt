@@ -2,3 +2,4 @@ SELinux fcontext                                   type               Context
 
 /usr/share/plasmalogin/scripts(/.*)?               all files          system_u:object_r:bin_t 
 /home/michael/\.cache/nvidia(/.*)?                 all files          system_u:object_r:mesa_shader_cache_t 
+/usr/libexec/kf6/kauth(/.*)?                       all files          system_u:object_r:kauth_helper_exec_t 
