@@ -727,6 +727,25 @@ wpctl status
 
 4. **Intel Wi-Fi 7 BE201 (`iwlmld`) Note:** The BE201 uses a self-managed regulatory domain and ignores `iw reg set` / `cfg80211.ieee80211_regdom`. If WPA1/WPA2 mixed-mode APs appear in `sudo iw dev wlp0s20f3 scan` but are hidden from `nmcli device wifi list`, verify `net-wireless/wpa_supplicant` is built with `USE="tkip"` (Phase 4.2) and restart `wpa_supplicant` and `NetworkManager`.
 
+### 8.3.1 Standardised Home Layout & Lowercase XDG SELinux Labels
+
+Run `init_home_layout.py` to migrate capitalised XDG directories (`Desktop`, `Downloads`, `Pictures`) to the standardised lowercase layout (`~/desktop`, `~/downloads`, `~/docs`, `~/media/*`, `~/ai/*`), configure Dolphin Places, and map Gentoo SELinux XDG file contexts so confined apps (such as Chrome) can write to them under `Enforcing`:
+
+```bash
+python3 ~/src/github.com/MickCummins/scripts/init_home_layout.py
+
+sudo semanage fcontext -a -t xdg_downloads_t "/home/michael/downloads(/.*)?"
+sudo semanage fcontext -a -t xdg_documents_t "/home/michael/docs(/.*)?"
+sudo semanage fcontext -a -t xdg_pictures_t  "/home/michael/media/pictures(/.*)?"
+sudo semanage fcontext -a -t xdg_music_t     "/home/michael/media/music(/.*)?"
+sudo semanage fcontext -a -t xdg_videos_t    "/home/michael/media/videos(/.*)?"
+
+sudo restorecon -Rv /home/michael/downloads /home/michael/docs /home/michael/media
+ls -Zd /home/michael/downloads
+```
+
+*(Note: Update Chrome's download location in `chrome://settings/downloads` to `/home/michael/downloads`, and point digiKam to `/home/michael/media/pictures` if prompted.)*
+
 ### 8.4 Intel Arrow Lake NPU Udev Rule & Local Ebuilds (`v1.39.1`, `digikam-9.2.0`)
 
 1. **Create the `/dev/accel/accel0` udev rule:**
@@ -974,6 +993,61 @@ sudo auditctl -s | grep -E 'enabled|backlog_limit|lost'
 
 Expected: `Enforcing`, `0 loaded units listed`, `/dev/nvidia*` labeled `xserver_misc_device_t`, `backlog_limit 8192`, `lost 0`.
 
+### 9.2.1 Firewall (UFW), Daemon Cleanup, LLMNR, Sysctl & `/root` Contexts
+
+1. **Enable UFW (`DROP` incoming/routed, `ALLOW` outgoing)** and clear any stale `/run/xtables.lock`:
+
+```bash
+sudo emerge -av net-firewall/ufw
+sudo rm -f /run/xtables.lock
+sudo systemctl enable --now ufw.service
+sudo ufw status verbose
+```
+
+2. **Disable conflicting time & network daemons** (`chronyd` and `NetworkManager` are authoritative):
+
+```bash
+sudo systemctl disable --now systemd-timesyncd.service systemd-networkd.service systemd-networkd-wait-online.service
+```
+
+3. **Disable LLMNR in `systemd-resolved`** to close UDP/TCP port `5355`:
+
+```bash
+sudo mkdir -p /etc/systemd/resolved.conf.d
+sudo tee /etc/systemd/resolved.conf.d/10-hardening.conf << 'EOF_RES'
+[Resolve]
+LLMNR=no
+EOF_RES
+sudo systemctl restart systemd-resolved
+```
+
+4. **Apply desktop kernel & network `sysctl` hardening:**
+
+```bash
+sudo mkdir -p /etc/sysctl.d
+sudo tee /etc/sysctl.d/99-hardening.conf << 'EOF_SYS'
+kernel.kptr_restrict = 2
+kernel.sysrq = 16
+net.core.bpf_jit_harden = 2
+net.ipv4.tcp_rfc1337 = 1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
+EOF_SYS
+sudo sysctl --system
+```
+
+5. **Label `/root` cleanly under Gentoo's targeted policy** (replaces fallback `default_t`):
+
+```bash
+sudo semanage fcontext -a -f d -t user_home_dir_t "/root"
+sudo semanage fcontext -a -t user_home_t "/root/.+"
+sudo semanage fcontext -a -t xdg_cache_t "/root/\.cache(/.*)?"
+sudo restorecon -Rv /root
+```
+
+**Verify:** Run `sudo python3 ~/src/github.com/MickCummins/scripts/gentoo_security_audit.py` and confirm `ufw.service` is `active`, `-LLMNR` is set in `resolvectl`, `99-hardening.conf` values are live, and `glsa-check` reports zero affected advisories.
+
 ### 9.3 Lock In Clean `Enforcing` Btrfs Snapshot
 
 ```bash
@@ -988,7 +1062,7 @@ sudo grub-mkconfig -o /efi/EFI/Gentoo/grub.cfg
 
 Tracked under `~/src/github.com/MickCummins/gentoo-mjc/hosts/yoga-gentoo/`:
 * `selinux/local_yoga.te` (v1.6) & `selinux/local_kauth.te` (v1.1)
-* `etc/default/grub`, `etc/selinux/config`, `etc/audit/rules.d/90-backlog.rules`, `etc/systemd/system/grub-btrfsd.service.d/tmpdir.conf`
+* `etc/default/grub`, `etc/selinux/config`, `etc/audit/rules.d/90-backlog.rules`, `etc/systemd/system/grub-btrfsd.service.d/tmpdir.conf`, `etc/sysctl.d/99-hardening.conf`, `etc/systemd/resolved.conf.d/10-hardening.conf`
 * `local-overlay/media-gfx/digikam/digikam-9.2.0.ebuild` (plus NPU ebuilds & udev rules)
 
 ### 10.2 Build Kwi (v0.3.0) from Source (Pending)
