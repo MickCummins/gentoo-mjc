@@ -16,8 +16,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 DEPEND="
-	dev-libs/qtbase:6[gui,qml,widgets]
-	dev-libs/qtdeclarative:6
+	dev-qt/qtbase:6[gui,widgets]
+	dev-qt/qtdeclarative:6
 	kde-frameworks/kconfig:6
 	kde-frameworks/kcoreaddons:6
 	kde-frameworks/ki18n:6
