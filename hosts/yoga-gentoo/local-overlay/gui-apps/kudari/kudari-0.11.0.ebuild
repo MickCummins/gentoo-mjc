@@ -3,44 +3,201 @@
 
 EAPI=8
 
+KFMIN=6.16.0
+QTMIN=6.6.0
 RUST_MIN_VER="1.100.0"
-inherit cargo cmake
 
-DESCRIPTION="Drop-down terminal for KDE Plasma on Wayland built in Rust and QML"
+CRATES="
+	aho-corasick@1.1.5
+	alacritty_terminal@0.26.0
+	anstyle@1.0.14
+	anyhow@1.0.104
+	arrayvec@0.7.8
+	async-trait@0.1.92
+	atomic-waker@1.1.2
+	autocfg@1.5.1
+	base64@0.22.1
+	bitflags@2.13.2
+	bumpalo@3.20.4
+	cc@1.11.2
+	cfg-if@1.0.5
+	clang-format@0.3.0
+	clap@4.6.7
+	clap_builder@4.6.7
+	clap_lex@1.1.1
+	codespan-reporting@0.11.1
+	codespan-reporting@0.13.1
+	concurrent-queue@2.5.0
+	convert_case@0.6.0
+	crossbeam-utils@0.8.23
+	cursor-icon@1.2.0
+	cxx-build@1.0.205
+	cxx-gen@0.7.205
+	cxx-qt-gen@0.10.0
+	cxx-qt-lib-extras@0.10.0
+	cxx-qt-lib@0.10.0
+	cxx-qt-macro@0.10.0
+	cxx-qt@0.10.0
+	cxx@1.0.205
+	cxxbridge-cmd@1.0.205
+	cxxbridge-flags@1.0.205
+	cxxbridge-macro@1.0.205
+	endi@1.1.1
+	equivalent@1.0.3
+	errno@0.3.15
+	fastrand@2.5.0
+	find-msvc-tools@0.1.15
+	foldhash@0.2.0
+	futures-core@0.3.34
+	futures-io@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	getrandom@0.4.3
+	hashbrown@0.17.1
+	hermit-abi@0.5.3
+	hex@0.4.3
+	home@0.5.12
+	indexmap@2.14.2
+	indoc@2.0.8
+	itoa@1.0.19
+	jobserver@0.1.35
+	js-sys@0.3.107
+	libc@0.2.191
+	link-cplusplus@1.0.12
+	linux-raw-sys@0.12.1
+	lock_api@0.4.14
+	log@0.4.35
+	memchr@2.8.3
+	memoffset@0.9.1
+	miow@0.6.1
+	once_cell@1.21.4
+	ordered-stream@0.2.0
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	pin-project-lite@0.2.19
+	piper@0.2.5
+	polling@3.11.0
+	proc-macro2@1.0.107
+	quote@1.0.47
+	r-efi@6.0.0
+	redox_syscall@0.5.18
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	rustix-openpty@0.2.0
+	rustix@1.1.6
+	rustversion@1.0.23
+	scopeguard@1.2.0
+	scratch@1.0.9
+	semver@1.0.28
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	serde_json@1.0.157
+	serde_repr@0.1.21
+	shlex@2.0.1
+	signal-hook-registry@1.4.8
+	signal-hook@0.4.6
+	slab@0.4.12
+	smallvec@1.16.5
+	socket2@0.6.5
+	static_assertions@1.1.0
+	strsim@0.11.1
+	syn@2.0.119
+	syn@3.0.10
+	tempfile@3.27.0
+	termcolor@1.4.1
+	thiserror-impl@1.0.69
+	thiserror@1.0.69
+	uds_windows@1.2.1
+	unicode-ident@1.0.27
+	unicode-segmentation@1.13.3
+	unicode-width@0.1.14
+	unicode-width@0.2.3
+	uuid@1.29.2
+	vte@0.15.0
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	which@8.0.6
+	winapi-util@0.1.11
+	windows-link@0.101.0
+	windows-link@0.2.1
+	windows-sys@0.101.0
+	windows-sys@0.59.0
+	windows-sys@0.61.2
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	winnow@1.0.5
+	zbus@6.5.0
+	zbus_macros@6.5.0
+	zbus_utils@6.1.0
+	zcheapstr@1.4.0
+	zmij@1.0.23
+	zruntime@0.2.3
+"
+
+inherit cargo ecm xdg
+
+DESCRIPTION="Drop-down terminal for KDE Plasma on Wayland, written in Rust"
 HOMEPAGE="https://github.com/MarcJose/kudari"
-SRC_URI="https://github.com/MarcJose/kudari/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="
+	https://github.com/MarcJose/kudari/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	${CARGO_CRATE_URIS}
+"
 S="${WORKDIR}/${P}"
 
-LICENSE="GPL-3"
+LICENSE="MIT"
+# Dependent crate licenses
+LICENSE+=" Apache-2.0 MIT Unicode-3.0 ZLIB"
 SLOT="0"
 KEYWORDS="~amd64"
 
 DEPEND="
-	dev-qt/qtbase:6[gui,widgets]
-	dev-qt/qtdeclarative:6
-	kde-frameworks/kconfig:6
-	kde-frameworks/kcoreaddons:6
-	kde-frameworks/ki18n:6
-	kde-frameworks/kirigami:6
-	kde-plasma/layer-shell-qt:6
+	dev-libs/kirigami-addons:6
+	>=dev-qt/qtbase-${QTMIN}:6[dbus,gui,widgets]
+	>=dev-qt/qtdeclarative-${QTMIN}:6
+	>=dev-qt/qtsvg-${QTMIN}:6
+	>=kde-frameworks/kcolorscheme-${KFMIN}:6
+	>=kde-frameworks/kconfig-${KFMIN}:6
+	>=kde-frameworks/kconfigwidgets-${KFMIN}:6
+	>=kde-frameworks/kcoreaddons-${KFMIN}:6
+	>=kde-frameworks/kcrash-${KFMIN}:6
+	>=kde-frameworks/kglobalaccel-${KFMIN}:6
+	>=kde-frameworks/ki18n-${KFMIN}:6
+	>=kde-frameworks/kio-${KFMIN}:6
+	>=kde-frameworks/kirigami-${KFMIN}:6
+	>=kde-frameworks/knotifications-${KFMIN}:6
+	>=kde-frameworks/knotifyconfig-${KFMIN}:6
+	>=kde-frameworks/kservice-${KFMIN}:6
+	>=kde-frameworks/kstatusnotifieritem-${KFMIN}:6
+	>=kde-frameworks/kwidgetsaddons-${KFMIN}:6
+	>=kde-frameworks/kwindowsystem-${KFMIN}:6
+	>=kde-frameworks/kxmlgui-${KFMIN}:6
+	kde-plasma/kwayland:6
+	>=kde-plasma/layer-shell-qt-6.6:6
 "
-RDEPEND="${DEPEND}"
+RDEPEND="
+	${DEPEND}
+	>=kde-frameworks/qqc2-desktop-style-${KFMIN}:6
+"
 BDEPEND="
-	dev-build/cmake
+	>=kde-frameworks/extra-cmake-modules-${KFMIN}
+	>=kde-frameworks/kdoctools-${KFMIN}:6
 	llvm-core/lld
 "
 
-src_configure() {
-	cargo_src_configure
-	cmake_src_configure
+src_unpack() {
+	cargo_src_unpack
 }
 
 src_compile() {
-	cargo_src_compile
-	cmake_src_compile
-}
-
-src_install() {
-	cmake_src_install
-	dobin "$(cargo_target_dir)/release/kudari" 2>/dev/null || true
+	cargo_env cmake_src_compile
 }
