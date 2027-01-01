@@ -6,7 +6,7 @@ EAPI=8
 ECM_TEST="false"
 KFMIN="6.29.0"
 QTMIN="6.11.0"
-inherit cmake ecm
+inherit ecm xdg
 
 DESCRIPTION="Modern GPU-accelerated terminal for KDE Plasma built on libghostty-vt"
 HOMEPAGE="https://invent.kde.org/utilities/kwi"
@@ -35,7 +35,7 @@ DEPEND="
 RDEPEND="${DEPEND}"
 BDEPEND="
 	>=dev-build/cmake-3.28
-	>=kde-frameworks/extra-cmake-modules-${KFMIN}:6
+	>=kde-frameworks/extra-cmake-modules-${KFMIN}
 "
 
 src_configure() {
