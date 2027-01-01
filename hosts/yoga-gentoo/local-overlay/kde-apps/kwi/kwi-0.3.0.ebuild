@@ -13,7 +13,7 @@ HOMEPAGE="https://invent.kde.org/utilities/kwi"
 SRC_URI="https://invent.kde.org/utilities/kwi/-/archive/v${PV}/kwi-v${PV}.tar.gz"
 S="${WORKDIR}/kwi-v${PV}"
 
-LICENSE="GPL-2.0-only GPL-3.0-only LGPL-2.1-only LGPL-3.0-only"
+LICENSE="GPL-2 GPL-3 LGPL-2.1 LGPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="kparts"
